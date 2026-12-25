@@ -13,3 +13,6 @@ def test_empty_order_is_zero():
 def test_invalid_discount_raises():
   with pytest.raises(ValueError):
     calculate_total([10], discount=150)
+
+def test_discount_does_not_apply_to_shipping():
+  assert calculate_total([100], discount=10, shipping=5) == 95
